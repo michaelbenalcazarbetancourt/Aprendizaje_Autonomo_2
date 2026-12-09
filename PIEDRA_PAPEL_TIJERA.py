@@ -5,40 +5,39 @@ usuario_m = 0 #declaracion de contador de usuario
 programa_m = 0 #declaracion de contador programa
 empate_m = 0 #declaracion de empates
 
+opciones = ['PIEDRA', 'PAPEL', 'TIJERA'] # la lista me permite colocar las opciones del juego
+reglas = {
+    'PIEDRA':'TIJERA',
+    'PAPEL':'PIEDRA',
+    'TIJERA':'PAPEL'
+}#el diccionario me permite colocar las opciones solo de las ganadas
+
 print("\n----Bienvenido al juego de PIEDRA, PAPEL Y TIJERA----")
 
 while True:
-    while True: # validador de entrada para que solo deje pasar las opciondes de piedra, papel o tijera
+    while True:
         usuario = input("\nEscoje entre PIEDRA, PAPEL Y TIJERA: ").upper()
-        if usuario == "PIEDRA" or usuario == "PAPEL" or usuario == "TIJERA":
+        if usuario in opciones:
             break
         print("\n!!!Opción no válida!!!")
     
-    programa = random.choice(["PIEDRA", "PAPEL", "TIJERA"]) # escoje dentro de una list de forma aleatoria
-
+    programa = random.choice(opciones)
     print("\nSacaste", usuario, "contra", programa)
     
-    if usuario == programa:  
+    if usuario == programa :
         print("-> EMPATE")
         empate_m += 1
-    elif usuario == "PIEDRA" and programa == "PAPEL":  
-        print("-> PERDISTE")
-        programa_m += 1
-    elif usuario == "PAPEL" and programa == "TIJERA":  
-        print("-> PERDISTE")
-        programa_m += 1
-    elif usuario == "TIJERA" and programa == "PIEDRA":  
-        print("-> PERDISTE")
-        programa_m += 1
-    else:  
+    elif reglas[usuario] == programa:
         print("-> GANASTE")
         usuario_m += 1
+    else:
+        print("-> PERDISTE")
+        programa_m += 1
 
-    print('\nMARCADOR:')
+    print('MARCADOR:')
     print('         Usuario  -> ', usuario_m)
     print('         Programa -> ', programa_m)
     print('         Empate   -> ', empate_m)
-    
     x = input('\nPara salir presiona 0: ')
     if x == '0':
         break
