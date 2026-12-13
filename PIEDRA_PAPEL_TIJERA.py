@@ -1,5 +1,16 @@
 # Codigo que juega con el usuario piedra, papel y tijera
 import random # importación de la librería random
+#COLORES
+ROJO = "\033[91m"       #PERDISTE
+VERDE = "\033[92m"      #Informacion
+VERDE_B = "\033[92m"    #VERDE BRILLANTE
+AMARILLO = "\033[93m"   #EMPATE
+AZUL = "\033[94m"       #MARCADOR
+MORADO = "\033[35m"     #MORADO
+NEGRILLA= "\033[1m"     #NEGRILLA
+END_N = "\033[22m"      #SIN NEGRILLA
+ALERTA = "\033[1;97;41m"#ALERTA letra blanca sobre fondo rojo en negrilla
+END = "\033[0m"         #RESET
 
 menu = '' # Inicializacion de la variable
 
@@ -28,50 +39,51 @@ marcador = { #inicializacion de contador de variables
 
 def menu_f(): # menu
     
-    print('\n----MENÚ----')
-    print('1. Individual')
-    print('2. Parejas')
-    print('3. Individual Extendido LAGARTO - SPOCK')
-    print('4. Parejas Extendido LAGARTO - SPOCK')
-    print('5. Salir')
+    print(NEGRILLA+'\n----MENÚ----')
+    print(MORADO+'\n1. '+END_N+'Individual')
+    print(NEGRILLA+'2. '+END_N+'Parejas')
+    print(NEGRILLA+'3. '+END_N+'Individual Extendido LAGARTO - SPOCK')
+    print(NEGRILLA+'4. '+END_N+'Parejas Extendido LAGARTO - SPOCK')
+    print(NEGRILLA+'5. '+END_N+'Salir'+END)
     
     while True:
-        menu = input('Ingrese una opción: ')
+        menu = input(VERDE+'\nIngrese una opción: '+END)
         if menu in ('1','2','3','4','5'): # utilizo una tupla para validar
             return menu
-        print('\n!!!Opción no válida!!!')
+        print(ALERTA+'\n!!!Opción no válida!!!'+END)
+
+def ingreso(mensaje,opciones_validas): # ingreso del usuario
+    while True:
+        usuario = input(AZUL+mensaje+END).upper()
+        if usuario in opciones_validas: # para limitar las opciones del usuario
+            return usuario
+        print(ALERTA+'\n!!!Opción no válida!!!'+END)
 
 def juego(jugador1, jugador2, modo):
 
     if jugador1 == jugador2:
-        print('-> EMPATE')
+        print(AMARILLO+NEGRILLA+'-> EMPATE'+END)
         marcador[modo]['Empates'] += 1
 
     elif jugador2 in reglas[jugador1]: # ingresa al diccionario y compara con la tupla
-        print('-> GANA', jugador1)
+        print(VERDE_B+NEGRILLA+'-> GANA', jugador1, END)
         marcador[modo]['Jugador 1'] += 1
 
     else:
         ganador = 'Programa' if modo == 'Individual' else 'Jugador 2'
-        print('-> GANA', jugador2)
+        print(ROJO+NEGRILLA+'-> GANA', jugador2, END)
         marcador[modo][ganador] += 1
 
     actualizar_marcador(modo)
 
-def actualizar_marcador (modo_de_juego): 
-    print('\n-----MARCADOR:-----')
-    
-    if modo_de_juego == 'Individual':
-        print('         Jugador 1 -> ', marcador[modo_de_juego]['Jugador 1'])
-        print('         Programa  -> ', marcador[modo_de_juego]['Programa'])
-        print('         Empates   -> ', marcador[modo_de_juego]['Empates']) 
-    
-    elif modo_de_juego == 'Parejas':
-        print('         Jugador 1 -> ', marcador[modo_de_juego]['Jugador 1'])
-        print('         Jugador 2 -> ', marcador[modo_de_juego]['Jugador 2'])
-        print('         Empates   -> ', marcador[modo_de_juego]['Empates']) 
+def actualizar_marcador (modo): 
+    print(NEGRILLA+'\n-----MARCADOR:-----'+END)
 
-print('\n----Bienvenido al juego de PIEDRA, PAPEL Y TIJERA----')
+    for item, valor in marcador[modo].items():
+        print('         '+MORADO+NEGRILLA,item.ljust(10), '->', valor,END) 
+ 
+
+print(VERDE+NEGRILLA+'\n----Bienvenido al juego de PIEDRA, PAPEL Y TIJERA----'+END)
 
 while menu != '5': # Condicion para salir
     
@@ -80,18 +92,14 @@ while menu != '5': # Condicion para salir
     if menu == '1' :
     
         while True:
-            while True:
-                usuario = input('\nEscoje entre PIEDRA, PAPEL Y TIJERA: ').upper()
-                if usuario in opciones[:3]: # para limitar las opciones del usuario
-                    break
-                print('\n!!!Opción no válida!!!')
+            usuario = ingreso('Escoje entre PIEDRA, PAPEL Y TIJERA: ',opciones[:3])
             
             programa = random.choice(opciones[:3]) # para limita las opciones del programa
 
             print('\nSacaste', usuario, 'contra', programa)
             juego(usuario, programa, 'Individual')
 
-            x = input('\nPara regresar al menu presiona 0: ')
+            x = input(VERDE+'\nPara regresar al menu presiona 0: '+END)
             if x == '0':
                 break
             else:
@@ -100,24 +108,16 @@ while menu != '5': # Condicion para salir
     elif menu == '2' :
     
         while True:
-            while True:
-                print('\nJUGADOR 1')
-                usuario = input('\nEscoje entre PIEDRA, PAPEL Y TIJERA: ').upper()
-                if usuario in opciones[:3]:
-                    break
-                print('\n!!!Opción no válida!!!')
+            print(NEGRILLA+'\nJUGADOR 1'+END)
+            usuario = ingreso('Escoje entre PIEDRA, PAPEL Y TIJERA: ',opciones[:3])
             
-            while True:
-                print('\nJUGADOR 2')
-                usuario2 = input('\nEscoje entre PIEDRA, PAPEL Y TIJERA: ').upper()
-                if usuario2 in opciones[:3]:
-                    break
-                print('\n!!!Opción no válida!!!')
+            print(NEGRILLA+'\nJUGADOR 2'+END)
+            usuario2 = ingreso('Escoje entre PIEDRA, PAPEL Y TIJERA: ',opciones[:3])
 
             print('\nJugador 1:', usuario, 'contra Jugador 2:', usuario2)
             juego(usuario, usuario2, 'Parejas')
             
-            x = input('\nPara regresar al menu presiona 0: ')
+            x = input(VERDE+'\nPara regresar al menu presiona 0: '+END)
             if x == '0':
                 break
             else:
@@ -126,17 +126,13 @@ while menu != '5': # Condicion para salir
     elif menu == '3' :
 
         while True:
-            while True:
-                usuario = input('\nEscoje entre PIEDRA, PAPEL, TIJERA, LAGARTO Y SPOCK: ').upper()
-                if usuario in opciones:
-                    break
-                print('\n!!!Opción no válida!!!')
+            usuario = ingreso('Escoje entre PIEDRA, PAPEL, TIJERA, LAGARTO Y SPOCK: ',opciones)
             
             programa = random.choice(opciones)
             print('\nSacaste', usuario, 'contra', programa)
             juego(usuario, programa, 'Individual')
 
-            x = input('\nPara regresar al menu presiona 0: ')
+            x = input(VERDE+'\nPara regresar al menu presiona 0: '+END)
             if x == '0':
                 break
             else:
@@ -145,27 +141,19 @@ while menu != '5': # Condicion para salir
     elif menu == '4' :
 
         while True:
-            while True:
-                print('\nJUGADOR 1')
-                usuario = input('\nEscoje entre PIEDRA, PAPEL, TIJERA, LAGARTO Y SPOCK: ').upper()
-                if usuario in opciones:
-                    break
-                print('\n!!!Opción no válida!!!')
-            
-            while True:
-                print('\nJUGADOR 2')
-                usuario2 = input('\nEscoje entre PIEDRA, PAPEL, TIJERA, LAGARTO Y SPOCK: ').upper()
-                if usuario2 in opciones:
-                    break
-                print('\n!!!Opción no válida!!!')
+            print(NEGRILLA+'\nJUGADOR 1'+END)
+            usuario = ingreso('Escoje entre PIEDRA, PAPEL, TIJERA, LAGARTO Y SPOCK: ',opciones)
+
+            print(NEGRILLA+'\nJUGADOR 2'+END)
+            usuario2 = ingreso('Escoje entre PIEDRA, PAPEL, TIJERA, LAGARTO Y SPOCK: ',opciones)
 
             print('\nJugador 1:', usuario, 'contra Jugador 2:', usuario2)
             juego(usuario, usuario2, 'Parejas')
             
-            x = input('\nPara regresar al menu presiona 0: ')
+            x = input(VERDE+'\nPara regresar al menu presiona 0: '+END)
             if x == '0':
                 break
             else:
                 continue
 
-print('\n--------Gracias por jugar-------\n')
+print(VERDE+NEGRILLA+'\n--------Gracias por jugar-------\n'+END)
